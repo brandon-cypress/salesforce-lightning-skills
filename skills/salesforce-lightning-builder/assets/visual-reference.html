@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Cases | Static visual reference</title>
+  <link rel="stylesheet" href="./node_modules/@salesforce-ux/design-system-2/dist/css/bundled/slds2.cosmos.css">
+  <style>
+    .case-search { width: var(--slds-g-sizing-14); }
+    .case-list .subject { white-space: normal; overflow-wrap: anywhere; }
+    @media (width > 56rem) {
+      .new-case { display: none; }
+    }
+    @media (max-width: 56rem) {
+      .wide-only, .case-list thead { display: none; }
+      .summary { flex-direction: column; gap: var(--slds-g-spacing-2); }
+      .summary .view-info { align-self: flex-start; }
+      .case-search { flex: 1; width: auto; min-width: 0; }
+      .tools button, .case-menu button, .new-case, .case-search input {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+      }
+      .case-list, .case-list tbody { display: block; }
+      .case-list tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+        grid-template-areas: "number status menu" "subject subject subject"
+                             "account account account" "priority owner opened";
+        align-items: center;
+        padding: var(--slds-g-spacing-1) var(--slds-g-spacing-4) var(--slds-g-spacing-4);
+      }
+      .case-list tbody tr > :is(th, td) {
+        padding: 0;
+        border: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .case-list .case-no { grid-area: number; }
+      .case-list .subject { grid-area: subject; }
+      .case-list .account { grid-area: account; }
+      .case-list .status { grid-area: status; }
+      .case-list .priority { grid-area: priority; }
+      .case-list .owner { grid-area: owner; }
+      .case-list .opened { grid-area: opened; }
+      .case-list .case-menu { grid-area: menu; justify-self: end; width: 2.75rem; }
+      .case-list .case-no span { display: inline-flex; align-items: center; min-height: 2.75rem; }
+      .case-list [data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-top: var(--slds-g-spacing-3);
+        font-size: var(--slds-g-font-scale-neg-1);
+        color: var(--slds-g-color-on-surface-1);
+      }
+    }
+    @media (max-width: 23rem) {
+      .case-icon { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="slds-table_joined">
+    <p class="slds-assistive-text">Static reference with fictional cases. All controls are inactive.</p>
+    <header class="slds-page-header slds-page-header_object-home slds-page-header_joined">
+      <div class="slds-page-header__row">
+        <div class="slds-page-header__col-title">
+          <div class="slds-media">
+            <div class="slds-media__figure case-icon">
+              <span class="slds-icon_container slds-icon-standard-case"><svg class="slds-icon slds-page-header__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/standard-sprite/svg/symbols.svg#case"></use></svg></span>
+            </div>
+            <div class="slds-media__body">
+              <div class="slds-page-header__name">
+                <div class="slds-page-header__name-title">
+                  <h1><span>Cases</span><span class="slds-page-header__title">Open Cases</span></h1>
+                </div>
+                <div class="slds-page-header__name-switcher">
+                  <button type="button" class="slds-button slds-button_icon-bare" aria-label="Select list view" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button>
+                </div>
+                <div class="slds-page-header__name-switcher wide-only">
+                  <button type="button" class="slds-button slds-button_icon-bare" aria-label="Pin this list view" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#pin"></use></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slds-page-header__col-actions">
+          <button type="button" class="slds-button slds-button_neutral new-case" inert>New</button>
+          <div class="slds-button-group wide-only" role="group" aria-label="Case actions" inert>
+            <button type="button" class="slds-button slds-button_neutral">New</button>
+            <button type="button" class="slds-button slds-button_neutral">Change Owner</button>
+          </div>
+        </div>
+      </div>
+      <div class="slds-page-header__row slds-m-top_small summary">
+        <div class="slds-page-header__col-meta view-info">
+          <p class="slds-page-header__meta-text">16 items • Sorted by Date Opened<span class="wide-only"> • Updated a few seconds ago</span></p>
+        </div>
+        <div class="slds-page-header__col-controls">
+          <div class="slds-page-header__controls tools" inert>
+            <div class="slds-form-element case-search">
+              <label class="slds-assistive-text" for="case-search">Search this list</label>
+              <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                <svg class="slds-icon slds-input__icon slds-icon-text-default" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#search"></use></svg>
+                <input class="slds-input" id="case-search" type="search" placeholder="Search this list...">
+              </div>
+            </div>
+            <div class="slds-page-header__control wide-only"><button type="button" class="slds-button slds-button_icon-more" aria-label="List view controls" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#settings"></use></svg><svg class="slds-button__icon slds-button__icon_x-small slds-m-left_x-small" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></div>
+            <div class="slds-page-header__control wide-only"><button type="button" class="slds-button slds-button_icon-more" aria-label="Select list display" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#table"></use></svg><svg class="slds-button__icon slds-button__icon_x-small slds-m-left_x-small" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></div>
+            <div class="slds-page-header__control"><button type="button" class="slds-button slds-button_icon-border-filled" aria-label="Refresh" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#refresh"></use></svg></button></div>
+            <div class="slds-page-header__control"><button type="button" class="slds-button slds-button_icon-border-filled" aria-label="Filters" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#filterList"></use></svg></button></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <table class="slds-table slds-table_bordered slds-no-row-hover case-list" aria-label="Open cases">
+      <thead>
+        <tr>
+          <th scope="col" class="slds-cell-shrink"><span class="slds-assistive-text">Row</span></th>
+          <th scope="col" class="slds-cell-shrink"><span class="slds-assistive-text">Selection</span><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></th>
+          <th scope="col">Case Number</th>
+          <th scope="col">Subject</th>
+          <th scope="col">Account Name</th>
+          <th scope="col">Status</th>
+          <th scope="col">Priority</th>
+          <th scope="col">Case Owner</th>
+          <th scope="col" aria-sort="descending">Date Opened <svg class="slds-icon slds-icon_xx-small slds-icon-text-default" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#arrowdown"></use></svg></th>
+          <th scope="col" class="slds-cell-shrink"><span class="slds-assistive-text">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004852</span></th>
+          <td class="subject">Unable to download the December invoice</td>
+          <td class="account"><span class="slds-text-link">Maple Street Press</span></td>
+          <td class="status">New</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Priya Shah</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-18">12/18/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004852" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004851</span></th>
+          <td class="subject">Warehouse scanner loses connection</td>
+          <td class="account"><span class="slds-text-link">Juniper Supply</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">High</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Owen Ruiz</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-18">12/18/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004851" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004849</span></th>
+          <td class="subject">Add a second shipping address</td>
+          <td class="account"><span class="slds-text-link">Linden Cycles</span></td>
+          <td class="status">New</td>
+          <td class="priority" data-label="Priority">Low</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Mia Chen</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-18">12/18/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004849" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004848</span></th>
+          <td class="subject">Tracking link returns a blank page</td>
+          <td class="account"><span class="slds-text-link">Bayfront Outfitters</span></td>
+          <td class="status">Escalated</td>
+          <td class="priority" data-label="Priority">High</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Alex Ellis</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-18">12/18/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004848" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004847</span></th>
+          <td class="subject">Missing adapter in starter kit</td>
+          <td class="account"><span class="slds-text-link">Westlake Dental</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Jamie Park</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-17">12/17/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004847" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004846</span></th>
+          <td class="subject">Update billing contact for renewal</td>
+          <td class="account"><span class="slds-text-link">Copperleaf Studio</span></td>
+          <td class="status">New</td>
+          <td class="priority" data-label="Priority">Low</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Priya Shah</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-17">12/17/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004846" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004845</span></th>
+          <td class="subject">Replacement unit will not power on</td>
+          <td class="account"><span class="slds-text-link">Fieldstone Labs</span></td>
+          <td class="status">Escalated</td>
+          <td class="priority" data-label="Priority">High</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Owen Ruiz</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-17">12/17/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004845" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004843</span></th>
+          <td class="subject">Request a copy of the service agreement</td>
+          <td class="account"><span class="slds-text-link">Harbor Foods</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Low</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Mia Chen</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-17">12/17/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004843" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004842</span></th>
+          <td class="subject">Duplicate charge on order 10382</td>
+          <td class="account"><span class="slds-text-link">Beacon Hardware</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">High</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Alex Ellis</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-16">12/16/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004842" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004839</span></th>
+          <td class="subject">Incorrect tax on revised quote</td>
+          <td class="account"><span class="slds-text-link">Maple Street Press</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Priya Shah</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-16">12/16/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004839" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004838</span></th>
+          <td class="subject">Unable to invite a new team member</td>
+          <td class="account"><span class="slds-text-link">Redwood Transit</span></td>
+          <td class="status">New</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Jamie Park</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-16">12/16/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004838" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004837</span></th>
+          <td class="subject">Return label expired before pickup</td>
+          <td class="account"><span class="slds-text-link">Fairview Books</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Mia Chen</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-15">12/15/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004837" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004835</span></th>
+          <td class="subject">Confirm installation window</td>
+          <td class="account"><span class="slds-text-link">Cedar Mill Works</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Low</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Jamie Park</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-15">12/15/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004835" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004834</span></th>
+          <td class="subject">Portal shows an outdated order status</td>
+          <td class="account"><span class="slds-text-link">Juniper Supply</span></td>
+          <td class="status">Escalated</td>
+          <td class="priority" data-label="Priority">High</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Owen Ruiz</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-15">12/15/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004834" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004831</span></th>
+          <td class="subject">Export is missing two locations</td>
+          <td class="account"><span class="slds-text-link">Summit Coffee</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Medium</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Alex Ellis</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-14">12/14/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004831" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+        <tr class="slds-border_bottom">
+          <td class="slds-cell-shrink slds-text-align_right slds-text-color_weak wide-only"><span class="slds-row-number"></span></td>
+          <td class="slds-cell-shrink wide-only"><span class="slds-checkbox" aria-hidden="true"><span class="slds-checkbox_faux"></span></span></td>
+          <th scope="row" class="case-no"><span class="slds-text-link">00004828</span></th>
+          <td class="subject">Request warranty details for a repair</td>
+          <td class="account"><span class="slds-text-link">Bayfront Outfitters</span></td>
+          <td class="status">Working</td>
+          <td class="priority" data-label="Priority">Low</td>
+          <td class="owner" data-label="Case Owner"><span class="slds-text-link">Mia Chen</span></td>
+          <td class="opened" data-label="Date Opened"><time datetime="2026-12-14">12/14/2026</time></td>
+          <td class="case-menu"><button type="button" class="slds-button slds-button_icon-border-filled slds-button_icon-x-small" aria-label="Actions for case 00004828" inert><svg class="slds-button__icon" aria-hidden="true"><use href="./node_modules/@salesforce-ux/design-system/assets/icons/utility-sprite/svg/symbols.svg#down"></use></svg></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

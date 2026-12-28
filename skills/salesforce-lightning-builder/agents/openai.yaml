@@ -1,0 +1,3 @@
+interface:
+  display_name: "Salesforce Lightning Builder"
+  short_description: "Build native Salesforce apps with SLDS 2, LWC and Apex"

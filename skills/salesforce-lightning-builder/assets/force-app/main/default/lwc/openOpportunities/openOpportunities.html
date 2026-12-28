@@ -1,0 +1,67 @@
+<template>
+    <lightning-card title="Open Opportunities" icon-name="standard:opportunity">
+        <lightning-button-icon
+            slot="actions"
+            icon-name="utility:refresh"
+            alternative-text="Refresh open opportunities"
+            title="Refresh open opportunities"
+            disabled={refreshDisabled}
+            onclick={handleRefresh}
+        ></lightning-button-icon>
+
+        <p lwc:if={missingAccount} class="slds-p-horizontal_medium">
+            Select an account to see its open opportunities.
+        </p>
+        <div lwc:elseif={isLoading} class="slds-is-relative slds-p-vertical_x-large">
+            <lightning-spinner
+                size="small"
+                alternative-text="Loading open opportunities"
+            ></lightning-spinner>
+        </div>
+        <div lwc:elseif={hasError} class="slds-p-horizontal_medium">
+            <p role="alert" class="slds-m-bottom_small">We couldn’t load open opportunities.</p>
+            <lightning-button label="Try again" onclick={handleRefresh}></lightning-button>
+        </div>
+        <template lwc:elseif={result.data.length}>
+            <p class="slds-p-horizontal_medium slds-m-bottom_small slds-text-body_small">
+                Up to five opportunities, earliest close date first.
+            </p>
+            <lightning-datatable
+                lwc:if={showTable}
+                aria-label="Open opportunities by close date"
+                key-field="Id"
+                columns={columns}
+                data={result.data}
+                hide-checkbox-column
+                onrowaction={handleOpen}
+            ></lightning-datatable>
+            <ul lwc:else class="slds-has-dividers_bottom-space slds-p-horizontal_medium">
+                <li key={row.Id} for:each={result.data} for:item="row" class="slds-item">
+                    <lightning-button
+                        variant="base"
+                        label={row.Name}
+                        value={row.Id}
+                        onclick={handleOpen}
+                    ></lightning-button>
+                    <dl class="slds-list_horizontal slds-wrap">
+                        <dt class="slds-item_label">Stage</dt>
+                        <dd class="slds-item_detail">{row.StageName}</dd>
+                        <dt class="slds-item_label">Close Date</dt>
+                        <dd class="slds-item_detail">
+                            <lightning-formatted-date-time
+                                value={row.CloseDate}
+                                time-zone="UTC"
+                                month="short"
+                                day="numeric"
+                                year="numeric"
+                            ></lightning-formatted-date-time>
+                        </dd>
+                    </dl>
+                </li>
+            </ul>
+        </template>
+        <p lwc:else class="slds-p-horizontal_medium" role="status">
+            No open opportunities for this account.
+        </p>
+    </lightning-card>
+</template>
