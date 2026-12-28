@@ -34,4 +34,20 @@ In Codex you can start a prompt with `$salesforce-lightning-builder`. Include a 
 
 The [skill instructions](skills/salesforce-lightning-builder/SKILL.md) work without a Salesforce login. Adapt the samples to your project and verify permissions, page placement and visual behavior in your own environment. The examples use API 65.0. The optional local preview loads Salesforce styles and icons from separately installed packages.
 
+## Run the examples locally
+
+From the root of a checkout, use a temporary project for the included Jest tests, SLDS lint and optional Salesforce CLI conversion. These commands need Node.js and npm. The last command uses the Salesforce CLI and writes local metadata files.
+
+```sh
+TEST_DIR="$(mktemp -d)"
+cp -R skills/salesforce-lightning-builder/assets/. "$TEST_DIR/"
+cd "$TEST_DIR"
+npm install --no-save --ignore-scripts --no-audit --no-fund @salesforce/sfdx-lwc-jest@8.0.2 @salesforce-ux/slds-linter@2.0.0
+npx sfdx-lwc-jest -- --runInBand
+npx slds-linter lint force-app/main/default/lwc
+sf project convert source --root-dir force-app --output-dir converted
+```
+
+Keep the Jest files out of deployments. The sample project includes a `.forceignore` for this purpose. Merge relevant patterns into an existing project without overwriting its settings. Salesforce org testing is still required for Apex, permissions and final rendering.
+
 Independent community project. Salesforce does not sponsor or endorse this skill. See [SLDS 2](https://www.lightningdesignsystem.com/2e1ef8501/p/85bd85-lightning-design-system-2), [Lightning Web Components](https://developer.salesforce.com/docs/platform/lwc/overview) and [Salesforce's Apex security guide](https://developer.salesforce.com/docs/platform/lwc/guide/apex-security.html) for platform guidance.

@@ -46,6 +46,8 @@ Open [the local reference](http://127.0.0.1:8000/) and resize it. Stop the serve
 
 ## Behavior and release evidence
 
+The sample [Salesforce project](../assets/sfdx-project.json) includes a [.forceignore](../assets/.forceignore). Preserve the target project’s settings and ensure Jest files are excluded from deployment. Check the converted package for test JavaScript before sending metadata to an org.
+
 - Run the repository's lint and [LWC Jest tests](https://developer.salesforce.com/docs/platform/lwc/guide/testing). Assert public behavior, wire configuration, events, error recovery and navigation. Jest stubs cannot verify Salesforce styling, sharing or live base component interactions.
 - For a server change run Apex tests and inspect access with a representative non-admin when an authorized org is available. Validate only the intended component set and dependencies. Confirm the explicit target and test selection. Local syntax checks do not compile Apex against the org.
 - For the examples, place Open Opportunities on an Account record page. Check controller access, record sharing, Opportunity fields, five-row ordering and navigation. Create a Contact screen action pointing to Edit Contact Details and verify late record context, validation, cancel and save. The panel is Beta. Verify that the target permits its use.
